@@ -1,0 +1,14 @@
+services:
+  physics-collab:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Physics@2026}
+      - INVITE_CODE=${INVITE_CODE:-PHYSICS_TEAM}
+      - SESSION_SECRET=${SESSION_SECRET:-please-change-this-secret-in-production}
+    volumes:
+      - physics_data:/app/data
+    restart: unless-stopped
+volumes:
+  physics_data:
